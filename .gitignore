@@ -1,0 +1,18 @@
+
+# ASP.NET Core generated files
+**/bin/
+**/obj/
+.vs/
+
+# Angular generated files
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Local development settings
+**/appsettings.Development.json
+**/secrets.json
+
+# Visual Studio user files
+*.user
+*.suo

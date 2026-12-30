@@ -1,0 +1,138 @@
+
+<div class="container">
+
+  <h1>Product Management System</h1>
+
+  <!-- Excel Upload -->
+  <div class="upload-section">
+    <h2>Import Products from Excel</h2>
+
+    <input
+      type="file"
+      accept=".xlsx,.xls"
+      (change)="onFileSelected($event)"
+    />
+
+    <button (click)="uploadExcel()">
+      Import Excel
+    </button>
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+
+    <button (click)="getAllProducts()">
+      Show All Products
+    </button>
+
+    <button (click)="getDuplicateProducts()">
+      Show Duplicate Products
+    </button>
+
+    <button class="delete-btn" (click)="removeDuplicates()">
+      Remove Duplicates
+    </button>
+
+  </div>
+
+  <!-- Message -->
+  <h3>{{ message }}</h3>
+
+  <!-- Summary -->
+  <div class="summary">
+    <p>Inserted Records: {{ insertedCount }}</p>
+    <p>Total Records: {{ totalRecords }}</p>
+    <p>Deleted Duplicate Records: {{ deletedCount }}</p>
+  </div>
+
+
+  <!-- ALL PRODUCTS -->
+  <div *ngIf="currentView === 'all'">
+    
+    <h2>All Products</h2>
+
+    <p>Products received: {{ products.length }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product Code</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Brand</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Manufacturing Date</th>
+          <th>Expiry Date</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let p of products">
+          <td>{{ p.productID }}</td>
+          <td>{{ p.productCode }}</td>
+          <td>{{ p.productName }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.brand }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.quantity }}</td>
+          <td>{{ p.manufacturingDate }}</td>
+          <td>{{ p.expiryDate }}</td>
+          <td>{{ p.description }}</td>
+        </tr>
+
+        <tr *ngIf="products.length === 0">
+          <td colspan="10">No products found.</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <!-- DUPLICATE PRODUCTS -->
+  <div *ngIf="currentView === 'duplicates'">
+
+    <h2>Duplicate Products</h2>
+
+    <p>Duplicate products received: {{ duplicates.length }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product Code</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Brand</th>
+          <th>Price</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let p of duplicates">
+          <td>{{ p.productID }}</td>
+          <td>{{ p.productCode }}</td>
+          <td>{{ p.productName }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.brand }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.quantity }}</td>
+        </tr>
+
+        <tr *ngIf="duplicates.length === 0">
+          <td colspan="7">No duplicate products found.</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

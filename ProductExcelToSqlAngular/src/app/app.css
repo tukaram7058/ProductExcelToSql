@@ -1,0 +1,96 @@
+
+.container {
+  width: 95%;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #1d3557;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #264653;
+  margin-top: 30px;
+}
+
+.upload-section {
+  background: #f1f5f9;
+  padding: 25px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+input[type="file"] {
+  padding: 10px;
+  margin-right: 10px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  margin: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.buttons {
+  margin: 20px 0;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #e0f2fe;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.summary p {
+  font-weight: bold;
+  margin: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  overflow: auto;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #1d3557;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
